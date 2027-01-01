@@ -10,6 +10,10 @@ Explore how programs exchange bytes, interpret messages and choose routes. The e
 | [Routing algorithms](04-routing-algorithms/) | Compute shortest paths with Bellman–Ford and Dijkstra. |
 | [Projects](projects/) | Inspect frames, reproduce an exchange and test fragmented reads. |
 
+## Follow one HTTP request
+
+Start with the [application-layer exercise](03-application-layer/). Compare its response with the [standalone Java HTTP server](https://github.com/vimalyad/http-server), which adds a worker pool and persistent connections. Look at how each implementation determines where the headers end and the next message begins.
+
 ## Run the Java examples
 
 Use a JDK that supports Java 21. From the repository root, compile all examples into a single output directory. Package names distinguish the entry points.
