@@ -1,104 +1,43 @@
-# Network Programming
+# Computer Networks
 
-A comprehensive collection of network programming implementations and data structure algorithms in Java and Python.
+Explore how programs exchange bytes, interpret messages and choose routes. The examples use Java, Python and Go. Start with a socket pair or jump to [bcurl](projects/bcurl/), a command-line file client with a documented binary protocol.
 
-## 📁 Project Structure
+| Topic | Try it |
+| --- | --- |
+| [Socket programming](01-socket-programming/) | Send a message over loopback with [Python](01-socket-programming/python/tcp_simple/) or run the [Java TCP example](01-socket-programming/java/simple_tcp/). |
+| [Transport layer](02-transport-layer/) | Compare a sequential TCP server, a turn-based chat and UDP datagrams. |
+| [Application layer](03-application-layer/) | Serve a static file and inspect the HTTP response. |
+| [Routing algorithms](04-routing-algorithms/) | Compute shortest paths with Bellman–Ford and Dijkstra. |
+| [Projects](projects/) | Inspect frames, reproduce an exchange and test fragmented reads. |
 
-```
-├── Assignments/
-│   ├── client_server_basic_tcp/     # Basic TCP client-server implementation
-│   ├── client_server_basic_udp/     # Basic UDP client-server implementation
-│   ├── client_server_turn_based_chat_tcp/  # Turn-based TCP chat application
-│   └── ...
-├── HTTP/
-│   └── Server/                       # HTTP server implementation from scratch
-├── Graph/
-│   ├── Bellman_Ford/                # Bellman-Ford algorithm
-│   ├── Dijikstra/                   # Dijkstra's shortest path
-│   └── ...
-└── Socket_Programming/
-    ├── Java/                        # Java socket implementations
-    └── Python/                      # Python socket implementations
-```
+## Run the Java examples
 
-## 🚀 Quick Start
+Use a JDK that supports Java 21. From the repository root, compile all examples into a single output directory. Package names distinguish the entry points.
 
-### Prerequisites
-- Java 11 or higher
-- Python 3.8+ (for Python implementations)
-- Basic understanding of socket programming
-
-### Running Examples
-
-**TCP Client-Server:**
-```bash
-# Start server
-java Assignments.client_server_basic_tcp.Main
-
-# In another terminal, start client
-java Assignments.client_server_basic_tcp.Client
+```sh
+mkdir -p out
+javac --release 21 -d out $(find 0* practice -name '*.java')
+java -cp out routing.bellmanford.Main
 ```
 
-**HTTP Server:**
-```bash
-java HTTP.Server.Server [port] [host]
-# Example: java HTTP.Server.Server 8080 127.0.0.1
+Expected distances are `[0, 3, 1]`. Run each network example separately so that its port is free. Use local test environments for these teaching servers.
+
+## Run the Python example
+
+With Python 3, run `python3 01-socket-programming/python/tcp_simple/server.py`, then start `python3 01-socket-programming/python/tcp_simple/client.py` in another terminal. The client sends a greeting on port 10000.
+
+## Inspect a binary exchange
+
+With Go 1.22 or newer, Python 3 and Make, run these commands in the first terminal.
+
+```sh
+cd projects/bcurl
+make build test
+python3 scripts/test_peer.py --port 9000 --unknown --fragment-size 1
 ```
 
-## 🤝 Contributing
+From the repository root in another terminal, run `projects/bcurl/bcurl -v 127.0.0.1:9000/index.html`. The client writes the body to stdout and frame diagnostics to stderr. Compare the bytes with the [annotated example](projects/bcurl/docs/annotated-hexdump.md). See the [architecture notes](docs/architecture/) for the difference between TCP reads and application frames.
 
-We welcome contributions! Here's how you can help:
+[Additional Java practice](practice/) includes linked-list and array exercises retained from the original repository.
 
-### Getting Started
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-### Contribution Guidelines
-- **Code Style**: Follow existing code formatting and naming conventions
-- **Documentation**: Add clear comments and update README if needed
-- **Testing**: Test your implementations thoroughly before submitting
-- **Commit Messages**: Write clear, descriptive commit messages
-- **One Feature per PR**: Keep pull requests focused on a single feature or fix
-
-### What to Contribute
-- Bug fixes and improvements
-- New socket programming examples
-- Additional graph algorithms
-- Performance optimizations
-- Documentation improvements
-- Test cases
-
-## 📝 Code Standards
-
-- Use meaningful variable and function names
-- Include proper error handling
-- Add comments for complex logic
-- Follow the existing package structure
-- Ensure proper resource cleanup (close sockets, streams, etc.)
-
-## 🐛 Reporting Issues
-
-Found a bug? Please open an issue with:
-- Clear description of the problem
-- Steps to reproduce
-- Expected vs actual behavior
-- Environment details (OS, Java version, etc.)
-
-## 📄 License
-
-This project is open source and available for educational purposes.
-
-## 👨‍💻 Author
-
-**[Vimal Kumar Yadav](https://github.com/yamiSukehiro2907)**
-
-## 🙏 Acknowledgments
-
-Thanks to all contributors who help improve this repository!
-
----
-
-**Note**: This repository is primarily for educational purposes and learning network programming concepts.
+Maintained by [Vimal Kumar Yadav](https://github.com/vimalyad).

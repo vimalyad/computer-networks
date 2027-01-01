@@ -1,0 +1,9 @@
+/bcurl
+/artifacts/
+/data/
+/outputs/
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
